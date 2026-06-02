@@ -26,11 +26,6 @@ const INDIAN_MOBILE_REGEX = /^[6-9]\d{9}$/;
 const ValidationSchema = z.object({
   first_name: z.string().trim().min(1, "First name is required"),
   last_name: z.string().trim().min(1, "Last name is required"),
-  email: z
-    .string()
-    .trim()
-    .email("Please enter a valid email address")
-    .transform((value) => value.toLowerCase()),
   password: z.string().min(8, "Password must be at least 8 characters"),
   phone_number: z
     .string()
@@ -41,7 +36,6 @@ const ValidationSchema = z.object({
 const defaultValues: z.infer<typeof ValidationSchema> = {
   first_name: "",
   last_name: "",
-  email: "",
   password: "",
   phone_number: "",
 };
@@ -71,7 +65,7 @@ export default function RegisterForm() {
         query.set("redirect_url", nextUrl);
       }
       router.push(`/verify-email?${query.toString()}`);
-      toast.success("Account created! Verify your email to finish signing in.");
+      toast.success("Account created! Verify your phone number to finish signing in.");
     },
   });
 
@@ -149,32 +143,6 @@ export default function RegisterForm() {
           )}
         />
       </div>
-
-      <Controller
-        control={form.control}
-        name="email"
-        render={({ field, fieldState }) => (
-          <Field data-invalid={fieldState.invalid}>
-            <FieldLabel htmlFor="email">
-              <FieldTitle>
-                Email <span className="text-destructive">*</span>
-              </FieldTitle>
-            </FieldLabel>
-            <FieldContent>
-              <Input
-                id="email"
-                type="email"
-                placeholder="you@example.com"
-                autoComplete="email"
-                aria-invalid={fieldState.invalid}
-                className="h-11"
-                {...field}
-              />
-              <FieldError errors={[fieldState.error]} />
-            </FieldContent>
-          </Field>
-        )}
-      />
 
       <Controller
         control={form.control}

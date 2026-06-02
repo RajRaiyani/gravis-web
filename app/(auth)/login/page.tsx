@@ -34,7 +34,7 @@ export default async function LoginPage({ searchParams }: LoginPageProps) {
                 Log in
               </h1>
               <p className="mt-1 text-sm text-muted-foreground">
-                Enter your email and password to continue.
+                Enter your phone number and password to continue.
               </p>
             </div>
             <Link

@@ -74,7 +74,7 @@ function VerifyEmailPageContent() {
       
       login(data.customer, data.token, data.expires_at);
       await queryClient.invalidateQueries({ queryKey: cartKeys.all });
-      toast.success("Email verified! You're now signed in.");
+      toast.success("Phone number verified! You're now signed in.");
       router.replace(nextUrl);
     },
   });
@@ -149,7 +149,7 @@ function VerifyEmailPageContent() {
             Gravis
           </Link>
           <p className="text-sm text-muted-foreground">
-            Enter the 6-digit code sent to your email.
+            Enter the 6-digit code sent to your phone.
           </p>
         </div>
 
@@ -157,10 +157,10 @@ function VerifyEmailPageContent() {
           <div className="flex items-start justify-between gap-6">
             <div>
               <h1 className="text-2xl font-semibold tracking-tight text-foreground">
-                Verify your email
+                Verify your phone number
               </h1>
               <p className="mt-1 text-sm text-muted-foreground">
-                We&apos;ve emailed you a code. Paste it below to finish signing in.
+                We&apos;ve sent an SMS code. Paste it below to finish signing in.
               </p>
             </div>
             <Link
@@ -221,7 +221,7 @@ function VerifyEmailPageContent() {
               disabled={verifying}
               className="w-full"
             >
-              {verifying ? "Verifying…" : "Verify email"}
+              {verifying ? "Verifying…" : "Verify phone number"}
             </Button>
 
             <div className="flex flex-col items-center gap-3">
@@ -236,7 +236,7 @@ function VerifyEmailPageContent() {
               </Button>
 
               <p className="text-center text-sm text-muted-foreground">
-                Didn&apos;t receive the email?{" "}
+                Didn&apos;t receive the SMS?{" "}
                 <Link href="/contact" className="text-primary hover:underline">
                   Contact support
                 </Link>

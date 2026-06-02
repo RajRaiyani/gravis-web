@@ -7,6 +7,10 @@ import type {
   VerifyCustomerEmailResponse,
   LoginCustomerRequest,
   LoginCustomerResponse,
+  ForgotPasswordRequest,
+  ForgotPasswordResponse,
+  ResetPasswordRequest,
+  ResetPasswordResponse,
   GetCustomerProfileResponse,
   UpdateCustomerProfileRequest,
   UpdateCustomerProfileResponse,
@@ -34,7 +38,7 @@ export async function resendVerificationEmail(
 ): Promise<RegisterCustomerResponse> {
   const response = (await httpCall({
     method: "POST",
-    url: "/customers/resend-verification",
+    url: "/customers/resend-phone-number-verification",
     data: { token: registrationToken },
   })) as RegisterCustomerResponse;
 
@@ -46,7 +50,7 @@ export async function verifyCustomerEmail(
 ): Promise<VerifyCustomerEmailResponse> {
   const response = (await httpCall({
     method: "POST",
-    url: "/customers/verify-email",
+    url: "/customers/verify-phone-number",
     data,
   })) as VerifyCustomerEmailResponse;
 
@@ -61,6 +65,30 @@ export async function loginCustomer(
     url: "/customers/login",
     data,
   })) as LoginCustomerResponse;
+
+  return response;
+}
+
+export async function forgotPassword(
+  data: ForgotPasswordRequest
+): Promise<ForgotPasswordResponse> {
+  const response = (await httpCall({
+    method: "POST",
+    url: "/customers/forgot-password",
+    data,
+  })) as ForgotPasswordResponse;
+
+  return response;
+}
+
+export async function resetPassword(
+  data: ResetPasswordRequest
+): Promise<ResetPasswordResponse> {
+  const response = (await httpCall({
+    method: "POST",
+    url: "/customers/reset-password",
+    data,
+  })) as ResetPasswordResponse;
 
   return response;
 }

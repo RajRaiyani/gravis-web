@@ -8,14 +8,14 @@ export interface Customer {
   gst_number?: string | null;
   pan_number?: string | null;
   organization_name?: string | null;
-  is_email_verified: boolean;
+  is_email_verified?: boolean;
+  is_phone_number_verified?: boolean;
   created_at: string;
 }
 
 export interface RegisterCustomerRequest {
   first_name: string;
   last_name: string;
-  email: string;
   password: string;
   phone_number: string;
 }
@@ -37,7 +37,7 @@ export interface VerifyCustomerEmailResponse {
 }
 
 export interface LoginCustomerRequest {
-  email: string;
+  phone_number: string;
   password: string;
 }
 
@@ -45,6 +45,26 @@ export interface LoginCustomerResponse {
   customer: Customer;
   token: string;
   expires_at: string;
+}
+
+export interface ForgotPasswordRequest {
+  phone_number: string;
+}
+
+export interface ForgotPasswordResponse {
+  message: string;
+  token?: string;
+  expires_at?: string;
+}
+
+export interface ResetPasswordRequest {
+  token: string;
+  otp: string;
+  new_password: string;
+}
+
+export interface ResetPasswordResponse {
+  message: string;
 }
 
 export interface GetCustomerProfileResponse {
