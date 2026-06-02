@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { Eye, EyeOff } from "lucide-react";
+import Link from "next/link";
 import { useForm, Controller } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useRouter, useSearchParams } from "next/navigation";
@@ -23,10 +24,10 @@ import { useAuth } from "@/contexts/AuthContext";
 import { cartKeys } from "@/hooks/useCart";
 
 const ValidationSchema = z.object({
-  email: z
+  phone_number: z
     .string()
-    .email("Please enter a valid email")
-    .transform((v) => v.toLowerCase()),
+    .trim()
+    .regex(/^[6-9]\d{9}$/, "Enter a valid 10-digit mobile number"),
   password: z
     .string()
     .trim()
@@ -35,7 +36,7 @@ const ValidationSchema = z.object({
 });
 
 const defaultValues: z.infer<typeof ValidationSchema> = {
-  email: "",
+  phone_number: "",
   password: "",
 };
 
@@ -97,21 +98,24 @@ export default function LoginForm() {
 
       <Controller
         control={form.control}
-        name="email"
+        name="phone_number"
         render={({ field, fieldState }) => (
           <Field>
-            <FieldLabel htmlFor="email">
+            <FieldLabel htmlFor="phone_number">
               <FieldTitle>
-                Email <span className="text-destructive">*</span>
+                Phone number <span className="text-destructive">*</span>
               </FieldTitle>
             </FieldLabel>
             <FieldContent>
               <Input
-                id="email"
+                id="phone_number"
                 className="h-11"
-                type="email"
-                placeholder="you@example.com"
+                type="tel"
+                placeholder="10-digit mobile number"
                 {...field}
+                onChange={(event) =>
+                  field.onChange(event.target.value.replace(/\D/g, "").slice(0, 10))
+                }
                 aria-invalid={fieldState.invalid}
               />
               <FieldError errors={[fieldState.error]} />
@@ -160,6 +164,15 @@ export default function LoginForm() {
           </Field>
         )}
       />
+
+      <div className="flex justify-end">
+        <Link
+          href="/forgot-password"
+          className="text-sm font-medium text-primary hover:underline"
+        >
+          Forgot password?
+        </Link>
+      </div>
 
       <Button type="submit" size="lg" disabled={submitting} className="w-full">
         {submitting ? "Login in…" : "Log in"}
