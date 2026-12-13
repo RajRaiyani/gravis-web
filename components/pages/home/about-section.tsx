@@ -76,16 +76,15 @@ export function AboutSection() {
 
           {/* Right: image */}
           <div className="relative flex items-center justify-center">
-            <div className="relative w-full max-w-md h-full">
-              <Image
-                src="/images/pages/home/about.png"
-                alt="Gravis generator system"
-                fill
-                className="rounded-[32px] object-cover"
-                sizes="(max-width: 768px) 100vw, 40vw"
-                priority
-              />
-            </div>
+            <Image
+              src="/images/pages/home/about.png"
+              alt="Gravis generator system"
+              width={1048}
+              height={716}
+              className="h-auto w-full rounded-[32px]"
+              sizes="(max-width: 768px) 100vw, 40vw"
+              priority
+            />
           </div>
         </div>
       </div>
