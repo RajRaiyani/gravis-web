@@ -68,7 +68,7 @@ export function CategoryCarousel({ categories }: CategoryCarouselProps) {
           <Link
             key={category.id}
             href={`/products?category_id=${category.id}`}
-            className="block space-y-3 min-w-[220px] snap-center rounded-lg hover:scale-105 transition-all duration-300 "
+            className="block min-w-[220px] snap-center space-y-3 rounded-lg transition-opacity duration-200 hover:opacity-90"
           >
             <div className="flex w-full p-2 items-center justify-center">
               {category.image?.url ? (
@@ -102,7 +102,7 @@ export function CategoryCarousel({ categories }: CategoryCarouselProps) {
             type="button"
             variant="outline"
             size="icon"
-            className="pointer-events-auto h-9 w-9 rounded-full border-slate-200 bg-white text-slate-700 shadow-sm hover:border-[#0046B7] hover:text-[#0046B7]"
+            className="pointer-events-auto h-9 w-9 rounded-full border-slate-200 bg-white text-slate-700 shadow-sm hover:border-primary hover:text-primary"
             onClick={() => scrollToIndex(scrollIndex - 1)}
             disabled={!canScrollPrev}
             aria-label="Previous categories"
@@ -125,7 +125,7 @@ export function CategoryCarousel({ categories }: CategoryCarouselProps) {
             type="button"
             variant="outline"
             size="icon"
-            className="pointer-events-auto h-9 w-9 rounded-full border-slate-200 bg-white text-slate-700 shadow-sm hover:border-[#0046B7] hover:text-[#0046B7]"
+            className="pointer-events-auto h-9 w-9 rounded-full border-slate-200 bg-white text-slate-700 shadow-sm hover:border-primary hover:text-primary"
             onClick={() => scrollToIndex(scrollIndex + 1)}
             disabled={!canScrollNext}
             aria-label="Next categories"
@@ -154,15 +154,9 @@ export function CategoryCarousel({ categories }: CategoryCarouselProps) {
               key={i}
               type="button"
               onClick={() => scrollToIndex(i)}
-              className="h-1.5 rounded-full transition-all aria-[current]:w-6"
-              style={{
-                width: scrollIndex === i ? 24 : 6,
-                backgroundColor:
-                  scrollIndex === i
-                    ? "var(--foreground)"
-                    : "var(--muted-foreground)",
-                opacity: scrollIndex === i ? 1 : 0.4,
-              }}
+              className={`h-1.5 rounded-full transition-all ${
+                scrollIndex === i ? "w-6 bg-primary" : "w-1.5 bg-slate-300"
+              }`}
               aria-label={`Go to slide ${i + 1}`}
               aria-current={scrollIndex === i ? "true" : undefined}
             />

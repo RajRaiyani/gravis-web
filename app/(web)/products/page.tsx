@@ -48,7 +48,7 @@ function getQueryFromSearchParams(
 
 function ProductsPageFallback() {
   return (
-    <div className="min-h-screen bg-neutral-100">
+    <div className="min-h-screen bg-muted">
       <div className="mx-auto container px-4 md:px-6 lg:px-8 py-6">
         <div className="h-8 max-w-md animate-pulse rounded bg-slate-200 mb-6" />
         <div className="flex flex-col gap-6 lg:flex-row lg:gap-8">
@@ -148,7 +148,7 @@ function ProductsPageContent() {
   };
 
   return (
-    <div className="min-h-screen bg-neutral-100">
+    <div className="min-h-screen bg-muted">
       {banner ? <ProductsPageBanner url={banner.url} alt={banner.alt} /> : null}
 
       <div className="sticky top-22 z-40 lg:hidden bg-transparent">
@@ -158,7 +158,6 @@ function ProductsPageContent() {
       </div>
 
       <div className="mx-auto container px-2 md:px-0 lg:px-0">
-        <div className="mb-4 lg:mb-6"></div>
 
         {/* Bottom sheet: categories + filters (mobile only) */}
         <Sheet open={filtersOpen} onOpenChange={setFiltersOpen}>
@@ -222,7 +221,7 @@ function ProductsPageContent() {
                 <div className="hidden lg:block lg:static top-28 z-40 w-full bg-transparent">
                   <ProductsFilters />
                 </div>
-                <div className="grid grid-cols-2 gap-1 sm:gap-2 lg:gap-3 md:gap-4 md:grid-cols-3 lg:grid-cols-4">
+                <div className="grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3 lg:grid-cols-4">
                   {products.map((product) => (
                     <ProductCard key={product.id} product={product} />
                   ))}

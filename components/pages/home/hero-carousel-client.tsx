@@ -27,7 +27,17 @@ export default function HeroCarouselClient({
   const router = useRouter();
 
   if (!banners || banners.length === 0) {
-    return null;
+    return (
+      <div className="relative aspect-[5/2] overflow-hidden rounded-none border border-slate-200 bg-slate-100 md:rounded-2xl">
+        <Image
+          src="/images/pages/home/hero-banner-1.png"
+          alt="Gravis India power solutions"
+          fill
+          className="object-cover"
+          priority
+        />
+      </div>
+    );
   }
 
   const handleBannerClick = (banner: BannerImage) => {
@@ -40,7 +50,7 @@ export default function HeroCarouselClient({
   };
 
   return (
-    <div className="overflow-hidden rounded-none shadow-md border border-slate-200 md:rounded-2xl">
+    <div className="overflow-hidden rounded-none border border-slate-200 md:rounded-2xl">
       <Carousel
         className="w-full"
         opts={{
@@ -50,7 +60,7 @@ export default function HeroCarouselClient({
         plugins={[
           Autoplay({
             delay: 5000,
-            stopOnInteraction: false,
+            stopOnInteraction: true,
           }),
         ]}
       >
@@ -60,29 +70,22 @@ export default function HeroCarouselClient({
               <button
                 type="button"
                 onClick={() => handleBannerClick(banner)}
-                className="relative w-full aspect-[5/2] cursor-pointer"
+                className="relative aspect-[5/2] w-full cursor-pointer"
               >
                 <Image
                   src={banner.url}
                   alt={banner.alt}
                   fill
-                  className="block rounded-none object-cover md:hidden"
+                  className="object-cover"
                   priority={index === 0}
-                />
-                <Image
-                  src={banner.url}
-                  alt={banner.alt}
-                  fill
-                  className="hidden object-cover h-full w-full rounded-none md:block"
-                  priority={index === 0}
-                  quality={100}
+                  sizes="100vw"
                 />
               </button>
             </CarouselItem>
           ))}
         </CarouselContent>
-        <CarouselPrevious className="absolute left-3 top-1/2 h-9 w-9 -translate-y-1/2 rounded-full border border-slate-200 bg-white/90 text-slate-700 shadow-sm hover:bg-white hover:text-[#0046B7] md:left-4" />
-        <CarouselNext className="absolute right-3 top-1/2 h-9 w-9 -translate-y-1/2 rounded-full border border-slate-200 bg-white/90 text-slate-700 shadow-sm hover:bg-white hover:text-[#0046B7] md:right-4" />
+        <CarouselPrevious className="absolute left-3 top-1/2 h-9 w-9 -translate-y-1/2 rounded-full border border-slate-200 bg-white/90 text-slate-700 shadow-sm hover:bg-white hover:text-primary md:left-4" />
+        <CarouselNext className="absolute right-3 top-1/2 h-9 w-9 -translate-y-1/2 rounded-full border border-slate-200 bg-white/90 text-slate-700 shadow-sm hover:bg-white hover:text-primary md:right-4" />
       </Carousel>
     </div>
   );

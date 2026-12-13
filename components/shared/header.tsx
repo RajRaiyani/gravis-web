@@ -27,20 +27,13 @@ import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import { useGetCart } from "@/hooks/useCart";
 import { useAuth } from "@/contexts/AuthContext";
-import {
-  NavigationMenu,
-  NavigationMenuContent,
-  NavigationMenuItem,
-  NavigationMenuList,
-  NavigationMenuTrigger,
-} from "@/components/ui/navigation-menu";
 import { useListProductCategories } from "@/hooks/product-category.hook";
 
 const navigationItems = [
   { href: "/", label: "Home" },
-  { href: "/about", label: "About us" },
-  { href: "/products", label: "Product", hasDropdown: true },
-  { href: "/contact", label: "Contact Us" },
+  { href: "/about", label: "About" },
+  { href: "/products", label: "Products", hasDropdown: true },
+  { href: "/contact", label: "Contact" },
 ];
 
 export default function Header() {
@@ -78,15 +71,9 @@ export default function Header() {
   };
 
   return (
-    <header
-      className={cn(
-        "sticky top-0 z-50 w-full",
-        "bg-white/95 backdrop-blur-md shadow-sm",
-      )}
-    >
-      <div className="mx-auto flex h-20 max-w-7xl items-center justify-between gap-6 px-4 md:px-6">
-        {/* Left: Logo */}
-        <div className="flex items-center gap-3 shrink-0">
+    <header className="sticky top-0 z-50 w-full overflow-visible border-b border-slate-200/80 bg-white/90 backdrop-blur-md">
+      <div className="mx-auto flex h-16 w-full items-center justify-between gap-6 px-4 md:h-[4.5rem] md:px-6 lg:px-8">
+        <div className="flex shrink-0 items-center gap-3">
           <Link
             href="/"
             className="flex items-center"
@@ -97,76 +84,73 @@ export default function Header() {
               alt="Gravis India"
               width={171}
               height={41}
-              className="h-9 w-auto md:h-10"
+              className="h-8 w-auto md:h-9"
               priority
             />
           </Link>
         </div>
 
-        {/* Center: Desktop nav */}
         <nav
-          className="hidden flex-1 items-center justify-center gap-4 text-sm font-medium text-slate-700 md:flex"
+          className="hidden flex-1 items-center justify-center gap-8 text-sm font-medium md:flex"
           aria-label="Main navigation"
         >
           <Link
             href="/"
             className={cn(
-              "inline-flex items-center gap-1.5 px-1 py-1 transition-colors",
+              "relative py-1 transition-colors",
               isActive("/")
-                ? "text-[#0046B7]"
-                : "text-slate-600 hover:text-[#0046B7]",
+                ? "text-primary"
+                : "text-slate-600 hover:text-primary",
             )}
           >
             Home
+            {isActive("/") && (
+              <span className="absolute inset-x-0 -bottom-1 h-0.5 rounded-full bg-primary" />
+            )}
           </Link>
-          <span className="text-slate-300" aria-hidden>
-            |
-          </span>
           <Link
             href="/about"
             className={cn(
-              "inline-flex items-center gap-1.5 px-1 py-1 transition-colors",
+              "relative py-1 transition-colors",
               isActive("/about")
-                ? "text-[#0046B7]"
-                : "text-slate-600 hover:text-[#0046B7]",
+                ? "text-primary"
+                : "text-slate-600 hover:text-primary",
             )}
           >
-            About us
+            About
+            {isActive("/about") && (
+              <span className="absolute inset-x-0 -bottom-1 h-0.5 rounded-full bg-primary" />
+            )}
           </Link>
-          <span className="text-slate-300" aria-hidden>
-            |
-          </span>
           <ProductCategoriesMenu active={isActive("/products")} />
-          <span className="text-slate-300" aria-hidden>
-            |
-          </span>
           <Link
             href="/contact"
             className={cn(
-              "inline-flex items-center gap-1.5 px-1 py-1 transition-colors",
+              "relative py-1 transition-colors",
               isActive("/contact")
-                ? "text-[#0046B7]"
-                : "text-slate-600 hover:text-[#0046B7]",
+                ? "text-primary"
+                : "text-slate-600 hover:text-primary",
             )}
           >
-            Contact Us
+            Contact
+            {isActive("/contact") && (
+              <span className="absolute inset-x-0 -bottom-1 h-0.5 rounded-full bg-primary" />
+            )}
           </Link>
         </nav>
 
-        {/* Right: Auth + Cart + primary CTA */}
-        <div className="flex items-center gap-3 md:gap-6">
-          {/* Cart */}
+        <div className="flex items-center gap-2 md:gap-3">
           <Link
             href="/cart"
             aria-label={`Shopping cart${
               cartItemCount > 0 ? `, ${cartItemCount} items` : ""
             }`}
-            className="relative hover:text-primary"
+            className="relative flex h-9 w-9 items-center justify-center rounded-full text-slate-700 transition-colors hover:bg-slate-100 hover:text-primary"
           >
-            <ShoppingCart className="size-6" />
+            <ShoppingCart className="size-5" />
             {cartItemCount > 0 && (
               <span
-                className="absolute -right-0.5 -top-0.5 flex h-4 w-4 items-center justify-center rounded-full bg-[#0046B7] text-[10px] font-semibold text-white"
+                className="absolute -right-0.5 -top-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-primary px-1 text-[10px] font-semibold text-white"
                 aria-hidden
               >
                 {cartItemCount > 99 ? "99+" : cartItemCount}
@@ -174,17 +158,16 @@ export default function Header() {
             )}
           </Link>
 
-          {/* Account / Auth */}
           {isLoggedIn && authUser ? (
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
                 <button
                   type="button"
-                  className="flex h-9 w-9 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-700 shadow-sm transition-colors hover:border-[#0046B7] hover:text-[#0046B7]"
+                  className="flex h-9 w-9 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-700 transition-colors hover:border-primary/40 hover:text-primary"
                   aria-label="Account menu"
                 >
                   <Avatar size="sm">
-                    <AvatarFallback className="bg-[#0046B7] text-primary-foreground">
+                    <AvatarFallback className="bg-primary text-primary-foreground">
                       {userInitials || <User className="h-4 w-4" />}
                     </AvatarFallback>
                   </Avatar>
@@ -195,7 +178,7 @@ export default function Header() {
                   <span className="text-sm font-medium">
                     {authUser.full_name || authUser.email}
                   </span>
-                  <span className="text-xs text-muted-foreground truncate">
+                  <span className="truncate text-xs text-muted-foreground">
                     {authUser.email}
                   </span>
                 </DropdownMenuLabel>
@@ -227,43 +210,42 @@ export default function Header() {
             <div className="flex items-center gap-2">
               <Link
                 href="/login"
-                className="hidden text-sm font-medium text-slate-700 transition-colors hover:text-[#0046B7] md:inline-block"
+                className="hidden text-sm font-medium text-slate-600 transition-colors hover:text-primary md:inline-block"
               >
                 Login
               </Link>
               <Link
                 href="/register"
-                className="rounded-full border border-[#0046B7] px-3 py-1.5 text-xs font-semibold text-[#0046B7] transition-colors hover:bg-[#0046B7] hover:text-white md:text-sm"
+                className="rounded-full bg-primary px-3.5 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-primary/90 md:text-sm"
               >
                 Register
               </Link>
             </div>
           )}
 
-          {/* Mobile menu trigger */}
           <Sheet open={mobileMenuOpen} onOpenChange={setMobileMenuOpen}>
             <SheetTrigger asChild>
               <button
                 type="button"
                 aria-label="Open menu"
-                className="flex h-9 w-9 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-700 shadow-sm transition-colors hover:border-[#0046B7] hover:text-[#0046B7] md:hidden"
+                className="flex h-9 w-9 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-700 transition-colors hover:border-primary/40 hover:text-primary md:hidden"
               >
                 <Menu className="h-4 w-4" />
               </button>
             </SheetTrigger>
             <SheetContent
               side="right"
-              className="w-[min(320px,100vw)] flex flex-col p-0 border-l border-border bg-background min-h-full"
+              className="flex min-h-full w-[min(320px,100vw)] flex-col border-l border-border bg-background p-0"
             >
-              <div className="flex items-center justify-between px-5 py-4 border-b border-border">
-                <span className="font-michroma text-lg font-bold text-primary">
+              <div className="flex items-center justify-between border-b border-border px-5 py-4">
+                <span className="text-base font-semibold text-slate-900">
                   Menu
                 </span>
                 <SheetClose asChild>
                   <button
                     type="button"
                     aria-label="Close menu"
-                    className="p-2.5 rounded-lg text-muted-foreground hover:bg-muted hover:text-foreground transition-colors focus:outline-none focus:ring-2 focus:ring-primary/20"
+                    className="rounded-lg p-2.5 text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus:outline-none focus:ring-2 focus:ring-primary/20"
                   >
                     <X className="size-5" />
                   </button>
@@ -273,7 +255,7 @@ export default function Header() {
                 <SheetTitle>Navigation</SheetTitle>
               </SheetHeader>
               <nav
-                className="flex flex-col flex-1 p-3 gap-0.5 overflow-auto"
+                className="flex flex-1 flex-col gap-0.5 overflow-auto p-3"
                 aria-label="Mobile navigation"
               >
                 {navigationItems.map((item) => {
@@ -284,7 +266,7 @@ export default function Header() {
                         href={item.href}
                         onClick={() => setMobileMenuOpen(false)}
                         className={cn(
-                          "flex items-center px-4 py-3 rounded-lg text-base font-medium transition-colors",
+                          "flex items-center rounded-lg px-4 py-3 text-base font-medium transition-colors",
                           active
                             ? "bg-primary/10 text-primary"
                             : "text-foreground hover:bg-muted",
@@ -296,12 +278,12 @@ export default function Header() {
                   );
                 })}
               </nav>
-              <div className="mt-auto flex flex-col gap-2 p-3 border-t border-border">
+              <div className="mt-auto flex flex-col gap-2 border-t border-border p-3">
                 <SheetClose asChild>
                   <Link
                     href="/cart"
                     onClick={() => setMobileMenuOpen(false)}
-                    className="flex items-center gap-3 px-4 py-3 rounded-lg text-foreground hover:bg-muted transition-colors"
+                    className="flex items-center gap-3 rounded-lg px-4 py-3 text-foreground transition-colors hover:bg-muted"
                   >
                     <ShoppingCart className="size-5 text-muted-foreground" />
                     <span className="font-medium">
@@ -321,7 +303,7 @@ export default function Header() {
                         <span className="text-sm font-medium">
                           {authUser.full_name || authUser.email}
                         </span>
-                        <span className="text-xs text-muted-foreground truncate">
+                        <span className="truncate text-xs text-muted-foreground">
                           {authUser.email}
                         </span>
                       </div>
@@ -362,7 +344,7 @@ export default function Header() {
                       <Link
                         href="/login"
                         onClick={() => setMobileMenuOpen(false)}
-                        className="flex items-center justify-center px-4 py-3 rounded-lg text-sm font-medium text-foreground border border-border hover:bg-muted transition-colors"
+                        className="flex items-center justify-center rounded-lg border border-border px-4 py-3 text-sm font-medium text-foreground transition-colors hover:bg-muted"
                       >
                         Login
                       </Link>
@@ -371,7 +353,7 @@ export default function Header() {
                       <Link
                         href="/register"
                         onClick={() => setMobileMenuOpen(false)}
-                        className="flex items-center justify-center px-4 py-3 rounded-lg text-sm font-medium text-primary-foreground bg-primary hover:bg-primary/90 transition-colors"
+                        className="flex items-center justify-center rounded-lg bg-primary px-4 py-3 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
                       >
                         Register
                       </Link>
@@ -389,64 +371,87 @@ export default function Header() {
 
 function ProductCategoriesMenu({ active }: { active: boolean }) {
   const { data: categories } = useListProductCategories();
-  const router = useRouter();
 
   return (
-    <NavigationMenu viewport={false} className="flex-none">
-      <NavigationMenuList className="gap-1">
-        <NavigationMenuItem>
-          <NavigationMenuTrigger
-            className={cn(
-              "rounded-none border-none bg-transparent px-1 py-1 text-sm font-medium shadow-none hover:bg-transparent focus:bg-transparent focus:outline-none data-[state=open]:bg-transparent",
-              active ? "text-[#0046B7]" : "text-slate-600 hover:text-[#0046B7]",
-            )}
-            onClick={(event) => {
-              event.preventDefault();
-              router.push("/products");
-            }}
-          >
-            Product
-          </NavigationMenuTrigger>
-          <NavigationMenuContent className="mt-4 left-1/2 -translate-x-1/2  rounded-2xl border border-slate-200 bg-white shadow-xl">
-            <div className="grid scrollbar-hide gap-4 p-5 grid-cols-3 min-w-[70svw] max-h-[50svh] overflow-y-auto">
-              {(categories ?? []).map((category) => (
-                <Link
-                  key={category.id}
-                  href={`/products?category_id=${category.id}`}
-                  className="flex items-center gap-3 rounded-xl border border-transparent px-3 py-3 text-left transition-colors hover:border-[#0046B7] hover:bg-slate-50"
-                >
-                  <div className="relative h-14 w-14 shrink-0 overflow-hidden rounded-lg bg-slate-100">
-                    {category.image?.url ? (
-                      <Image
-                        src={category.image.url}
-                        alt={category.name}
-                        fill
-                        sizes="48px"
-                        className="object-cover"
-                        unoptimized={category.image.url.startsWith("http://")}
-                      />
-                    ) : (
-                      <div className="flex h-full w-full items-center justify-center text-xs text-slate-400">
-                        No image
-                      </div>
-                    )}
-                  </div>
-                  <div className="space-y-0.5">
-                    <p className="text-sm font-semibold text-slate-800">
-                      {category.name}
-                    </p>
-                  </div>
-                </Link>
-              ))}
-              {!categories?.length && (
-                <div className="flex items-center justify-center py-4 text-xs text-slate-500">
-                  Loading categories...
+    <div className="group/products relative">
+      <Link
+        href="/products"
+        className={cn(
+          "relative inline-flex items-center gap-1 py-1 text-sm font-medium transition-colors",
+          active
+            ? "text-primary"
+            : "text-slate-600 group-hover/products:text-primary group-focus-within/products:text-primary",
+        )}
+        aria-haspopup="true"
+      >
+        Products
+        <svg
+          width="12"
+          height="12"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2"
+          className="transition-transform group-hover/products:rotate-180 group-focus-within/products:rotate-180"
+          aria-hidden
+        >
+          <path d="M6 9l6 6 6-6" />
+        </svg>
+        {active && (
+          <span className="absolute inset-x-0 -bottom-1 h-0.5 rounded-full bg-primary" />
+        )}
+      </Link>
+
+      {/* pt-3 keeps hover active while moving into the panel */}
+      <div
+        className={cn(
+          "invisible absolute top-full left-1/2 z-50 w-[min(70svw,calc(100vw-2rem))] -translate-x-1/2 pt-3 opacity-0 transition-opacity duration-150",
+          "group-hover/products:visible group-hover/products:opacity-100",
+          "group-focus-within/products:visible group-focus-within/products:opacity-100",
+        )}
+      >
+        <div
+          className="rounded-2xl border border-slate-200 bg-white shadow-xl"
+          role="menu"
+          aria-label="Product categories"
+        >
+          <div className="scrollbar-hide grid max-h-[50svh] grid-cols-2 gap-3 overflow-y-auto p-4 sm:grid-cols-3 md:grid-cols-4 md:gap-4 md:p-5">
+            {(categories ?? []).map((category) => (
+              <Link
+                key={category.id}
+                href={`/products?category_id=${category.id}`}
+                role="menuitem"
+                className="flex items-center gap-3 rounded-xl border border-transparent px-3 py-3 text-left transition-colors hover:border-primary/30 hover:bg-slate-50"
+              >
+                <div className="relative h-14 w-14 shrink-0 overflow-hidden rounded-lg bg-slate-100 md:h-16 md:w-16">
+                  {category.image?.url ? (
+                    <Image
+                      src={category.image.url}
+                      alt={category.name}
+                      fill
+                      sizes="64px"
+                      className="object-cover"
+                      unoptimized={category.image.url.startsWith("http://")}
+                    />
+                  ) : (
+                    <div className="flex h-full w-full items-center justify-center text-xs text-slate-400">
+                      —
+                    </div>
+                  )}
                 </div>
-              )}
-            </div>
-          </NavigationMenuContent>
-        </NavigationMenuItem>
-      </NavigationMenuList>
-    </NavigationMenu>
+                <p className="text-sm font-semibold text-slate-800">
+                  {category.name}
+                </p>
+              </Link>
+            ))}
+            {!categories?.length && (
+              <div className="col-span-full flex items-center justify-center py-8 text-sm text-slate-500">
+                Loading categories…
+              </div>
+            )}
+          </div>
+        </div>
+      </div>
+    </div>
   );
 }

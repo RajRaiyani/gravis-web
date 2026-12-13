@@ -1,42 +1,37 @@
 import Link from "next/link";
 import { listFeaturedProducts } from "@/services/api/product.api";
 import { ProductCard } from "@/components/shared/product-card";
+import { SectionHeading } from "@/components/shared/section-heading";
 
 export const PopularProducts = async () => {
   const products = await listFeaturedProducts({ limit: 8 });
 
   if (!products?.length) {
     return (
-      <section className="px-4 py-10 md:px-6 lg:px-8">
-        <div className="mx-auto max-w-6xl rounded-2xl bg-white px-5 py-8 text-center shadow-sm md:px-8">
-          <h2 className="mb-2 text-lg font-extrabold uppercase tracking-wide text-slate-800 md:text-xl">
-            Special deals on best sellers
-          </h2>
-          <p className="text-sm text-slate-500">
-            No products yet. Please check back soon.
-          </p>
+      <section className="bg-muted px-4 py-14 md:px-6 md:py-16 lg:px-8">
+        <div className="mx-auto w-full text-center">
+          <SectionHeading
+            title="Best sellers"
+            subtitle="No products yet. Please check back soon."
+            align="center"
+            className="mx-auto"
+          />
         </div>
       </section>
     );
   }
 
   return (
-    <section className="px-4 py-10 md:px-6 lg:px-8 bg-muted">
-      <div className="mx-auto container">
-        <div className="mb-6 flex items-start justify-between gap-4">
-          <div>
-            <h2 className="flex items-center gap-2 text-lg font-extrabold uppercase tracking-wide text-slate-800 md:text-xl">
-              <span className="h-6 w-1 rounded-full bg-[#0046B7]" />
-              Special deals on best sellers
-            </h2>
-            <p className="mt-2 max-w-2xl text-sm leading-relaxed text-slate-500">
-              Our most trusted generators — reliable power solutions customers
-              choose again and again for homes, businesses, and industry.
-            </p>
-          </div>
+    <section className="bg-muted px-4 py-14 md:px-6 md:py-16 lg:px-8">
+      <div className="mx-auto w-full">
+        <div className="mb-8 flex items-end justify-between gap-4">
+          <SectionHeading
+            title="Best sellers"
+            subtitle="Our most trusted generators — reliable power solutions for homes, businesses, and industry."
+          />
           <Link
             href="/products"
-            className="hidden text-sm font-medium text-[#0046B7] hover:underline md:inline-flex"
+            className="hidden shrink-0 text-sm font-semibold text-primary transition-colors hover:text-primary/80 md:inline-flex"
           >
             View all
           </Link>
@@ -46,6 +41,15 @@ export const PopularProducts = async () => {
           {products.map((product) => (
             <ProductCard key={product.id} product={product} />
           ))}
+        </div>
+
+        <div className="mt-8 text-center md:hidden">
+          <Link
+            href="/products"
+            className="inline-flex text-sm font-semibold text-primary"
+          >
+            View all products →
+          </Link>
         </div>
       </div>
     </section>

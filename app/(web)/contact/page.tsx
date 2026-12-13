@@ -5,10 +5,8 @@ import {
   Phone,
   MapPin,
   Facebook,
-  Twitter,
   Linkedin,
   Instagram,
-  Youtube,
 } from "lucide-react";
 import { ContactForm } from "@/components/pages/contact/contact-form";
 import { Button } from "@/components/ui/button";
@@ -65,33 +63,28 @@ export const metadata: Metadata = {
 };
 
 const socialLinks = [
-  { icon: Twitter, label: "Twitter", href: "https://x.com" },
-  { icon: Instagram, label: "Instagram", href: "https://instagram.com" },
   { icon: Facebook, label: "Facebook", href: "https://facebook.com" },
+  { icon: Instagram, label: "Instagram", href: "https://instagram.com" },
   { icon: Linkedin, label: "LinkedIn", href: "https://linkedin.com" },
-  { icon: Youtube, label: "YouTube", href: "https://youtube.com" },
 ];
 
 export default function ContactPage() {
   return (
     <div className="min-h-screen bg-background">
-      {/* ── Page title ─────────────────────────────────────────────── */}
-      <div className="py-10 text-center md:py-14">
-        <h1 className="font-michroma text-3xl font-bold text-primary md:text-4xl lg:text-5xl">
+      <div className="border-b border-slate-100 py-10 text-center md:py-12">
+        <h1 className="text-2xl font-bold tracking-tight text-slate-900 md:text-3xl">
           Contact Us
         </h1>
-        <p className="mt-3 text-sm text-muted-foreground md:text-base">
-          Any question or remarks? Just write us a message!
+        <p className="mx-auto mt-2 max-w-xl text-sm text-slate-500 md:text-[15px]">
+          We&apos;re here to help with product enquiries, support, and
+          partnership requests.
         </p>
       </div>
 
-      <div className="mx-auto max-w-7xl px-4 pb-16 md:px-6 lg:px-8">
-        {/* ── Main card: blue left panel + form right panel ──────── */}
-        <div className="overflow-hidden rounded-4xl border border-border bg-card shadow-sm">
+      <div className="container mx-auto px-4 py-10 pb-16 md:px-6 lg:px-8">
+        <div className="overflow-hidden rounded-2xl border border-border bg-card shadow-sm">
           <div className="grid lg:grid-cols-[2fr_3fr]">
-            {/* ── LEFT: dark blue Contact Information panel ───────── */}
-            <div className="relative overflow-hidden bg-[#0a1e4e] px-8 py-10 text-white md:px-10 md:py-12">
-              {/* Decorative background circles */}
+            <div className="relative overflow-hidden bg-primary px-8 py-10 text-white md:px-10 md:py-12">
               <div className="pointer-events-none absolute bottom-0 right-0 translate-x-1/4 translate-y-1/4">
                 <div className="h-64 w-64 rounded-full border border-white/10 bg-white/5" />
               </div>
@@ -100,13 +93,13 @@ export default function ContactPage() {
               </div>
 
               <div className="relative z-10 flex h-full flex-col">
-                {/* Heading */}
                 <div>
-                  <h2 className="font-michroma text-2xl font-bold text-white">
+                  <h2 className="text-2xl font-bold text-white">
                     Contact Information
                   </h2>
-                  <p className="mt-2 text-sm text-blue-200/70">
-                    Say something to start a live chat!
+                  <p className="mt-2 text-sm text-white/70">
+                    Reach our team by phone, email, or the form — we&apos;ll
+                    respond promptly.
                   </p>
                 </div>
 
@@ -168,7 +161,7 @@ export default function ContactPage() {
         </div>
 
         {/* ── Map — full width below card ──────────────────────────── */}
-        <div className="mt-8 overflow-hidden rounded-3xl border border-border">
+        <div className="mt-8 overflow-hidden rounded-2xl border border-border">
           <div className="flex items-center justify-between border-b border-border bg-muted/40 px-6 py-3">
             <div className="flex items-center gap-2 text-sm font-semibold text-foreground">
               <MapPin className="h-4 w-4 text-primary" />
@@ -176,7 +169,7 @@ export default function ContactPage() {
             </div>
             <Button variant="outline" size="sm" asChild>
               <Link
-                href={`https://maps.app.goo.gl/WHATeWN6HA8r6Aef6`}
+                href="https://maps.app.goo.gl/WHATeWN6HA8r6Aef6"
                 target="_blank"
                 rel="noopener noreferrer"
               >
@@ -186,10 +179,11 @@ export default function ContactPage() {
           </div>
           <div className="h-72 w-full md:h-96">
             <iframe
+              title="Gravis India head office location map"
               src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3903.137333371668!2d70.7982783755232!3d22.291725779692754!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3959cbaad38dff91%3A0x9c83230938175dd9!2sGRAVIS%20INDIA%20PVT%20LTD!5e1!3m2!1sen!2sin!4v1771335497899!5m2!1sen!2sin"
               loading="lazy"
-              className="w-full h-full"
-            ></iframe>
+              className="h-full w-full"
+            />
           </div>
         </div>
       </div>

@@ -85,21 +85,20 @@ export function ContactForm() {
             type="text"
             name="first_name"
             required
-            placeholder=""
-            className="border-0 border-b border-border bg-transparent pb-2 text-sm text-foreground placeholder:text-muted-foreground/40 focus:border-primary focus:outline-none transition-colors"
+            placeholder="Raj"
+            className="border-0 border-b border-border bg-transparent pb-2 text-sm text-foreground placeholder:text-muted-foreground/40 transition-colors focus:border-primary focus:outline-none"
           />
         </div>
         <div className="flex flex-col gap-1.5">
           <label htmlFor="contact-last_name" className="text-xs font-medium text-muted-foreground">
-            Last Name{requiredStar}
+            Last Name <span className="text-muted-foreground/70">(optional)</span>
           </label>
           <input
             id="contact-last_name"
             type="text"
             name="last_name"
-            required
-            placeholder="Doe"
-            className="border-0 border-b border-border bg-transparent pb-2 text-sm text-foreground placeholder:text-muted-foreground/40 focus:border-primary focus:outline-none transition-colors"
+            placeholder="Sharma"
+            className="border-0 border-b border-border bg-transparent pb-2 text-sm text-foreground placeholder:text-muted-foreground/40 transition-colors focus:border-primary focus:outline-none"
           />
         </div>
       </div>
@@ -127,7 +126,7 @@ export function ContactForm() {
             type="tel"
             name="phone"
             required
-            placeholder="+91 012 3456 789"
+            placeholder="9876543210"
             className="border-0 border-b border-border bg-transparent pb-2 text-sm text-foreground placeholder:text-muted-foreground/40 focus:border-primary focus:outline-none transition-colors"
           />
         </div>
@@ -143,8 +142,8 @@ export function ContactForm() {
           name="message"
           required
           rows={3}
-          placeholder="Write your message.."
-          className="resize-none border-0 border-b border-border bg-transparent pb-2 text-sm text-foreground placeholder:text-muted-foreground/40 focus:border-primary focus:outline-none transition-colors"
+          placeholder="How can we help?"
+          className="resize-none border-0 border-b border-border bg-transparent pb-2 text-sm text-foreground placeholder:text-muted-foreground/40 transition-colors focus:border-primary focus:outline-none"
         />
       </div>
 

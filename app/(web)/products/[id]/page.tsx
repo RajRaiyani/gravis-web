@@ -5,7 +5,7 @@ import { getProduct } from "@/services/api/product.api";
 import type { Product } from "@/services/api/product.api";
 import { ProductImageGallery } from "@/components/pages/products/product-image-gallery";
 import { AddEnquiryButton } from "@/components/pages/products/add-enquiry-button";
-import { ChevronRight, Star, MessageCircle, ShieldCheck } from "lucide-react";
+import { ChevronRight, MessageCircle, ShieldCheck } from "lucide-react";
 import { CircleCheckBig } from "lucide-react";
 import Constants from "@/config/constant";
 import { AddToCartButton } from "@/components/pages/products/add-to-cart-button";
@@ -195,12 +195,12 @@ export default async function ProductDetailPage({
           </div>
 
           {/* ── RIGHT: Details panel (rounded box) ───────────────────── */}
-          <div className="flex flex-col gap-0 overflow-hidden rounded-2xl border-border bg-card shadow-sm">
+          <div className="flex flex-col gap-0 overflow-hidden rounded-2xl border border-border bg-card shadow-sm">
             {/* Block 1: Status + title + meta + price */}
             <div className="flex flex-col gap-3 border-b border-border p-4 sm:rounded-2xl sm:p-5 md:p-6">
               {/* Title + product label row */}
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <h1 className="text-base font-semibold leading-snug text-foreground sm:text-[17px] md:text-lg">
+              <div className="flex flex-wrap items-start justify-between gap-2">
+                <h1 className="text-xl font-bold leading-snug tracking-tight text-foreground sm:text-2xl">
                   {product.name}
                 </h1>
 
@@ -242,7 +242,7 @@ export default async function ProductDetailPage({
                         {technicalRows.map((row, i) => (
                           <tr
                             key={i}
-                            className="border-b odd:bg-gray-200 border-border"
+                            className="border-b border-border odd:bg-muted/40"
                           >
                             <td className="py-2 px-2 font-semibold text-foreground align-top">
                               {row.label}
@@ -282,9 +282,9 @@ export default async function ProductDetailPage({
                       {product.points.map((point, i) => (
                         <li
                           key={i}
-                          className="flex items-start gap-2 text-md font-bold leading-relaxed"
+                          className="flex items-start gap-2.5 text-sm leading-relaxed text-slate-700"
                         >
-                          <CircleCheckBig className="size-5 text-green-600" />
+                          <CircleCheckBig className="mt-0.5 size-4 shrink-0 text-primary" />
                           <span>{point}</span>
                         </li>
                       ))}
@@ -304,20 +304,6 @@ export default async function ProductDetailPage({
                     {product.warranty_label}
                   </span>
                 )}
-              </div>
-
-              {/* Star rating */}
-              <div className="flex items-center gap-1">
-                {Array.from({ length: 5 }).map((_, i) => (
-                  <Star
-                    key={i}
-                    className={`size-4 ${
-                      i < 4
-                        ? "fill-amber-400 text-amber-400"
-                        : "fill-muted text-muted"
-                    }`}
-                  />
-                ))}
               </div>
 
               {/* Tags */}
@@ -356,7 +342,7 @@ export default async function ProductDetailPage({
               <AddEnquiryButton
                 productId={product.id}
                 productName={product.name}
-                className="flex-1 inline-flex items-center justify-center rounded-xl bg-[#1e2d4a] px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-[#253660]"
+                className="inline-flex flex-1 items-center justify-center rounded-xl bg-primary px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-primary/90"
               />
             </div>
           </div>

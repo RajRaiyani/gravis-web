@@ -24,7 +24,7 @@ export default async function Hero() {
   }
 
   return (
-    <section className="w-full py-6 md:py-8">
+    <section className="w-full px-4 py-4 md:px-6 md:py-6 lg:px-8">
       <HeroCarouselClient banners={apiBanners} />
     </section>
   );

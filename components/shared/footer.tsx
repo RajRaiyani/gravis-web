@@ -1,19 +1,17 @@
 import Link from "next/link";
 import Image from "next/image";
-import { Facebook, Github, Instagram, Send } from "lucide-react";
+import { Facebook, Instagram, Linkedin, Mail, MapPin, Phone } from "lucide-react";
+import Constant from "@/config/constant";
 
 const socialLinks = [
   { icon: Facebook, href: "https://facebook.com", label: "Facebook" },
-  // { icon: GiteaIcon,href: "https://gitea.com",     label: "Gitea" },
-  { icon: Github, href: "https://github.com", label: "GitHub" },
-  { icon: Send, href: "https://t.me", label: "Telegram" },
   { icon: Instagram, href: "https://instagram.com", label: "Instagram" },
-  // { icon: Figma,    href: "https://figma.com",     label: "Figma" },
+  { icon: Linkedin, href: "https://linkedin.com", label: "LinkedIn" },
 ];
 
 const quickLinks = [
   { label: "Home", href: "/" },
-  { label: "About Us", href: "/about" },
+  { label: "About", href: "/about" },
   { label: "Products", href: "/products" },
   { label: "Contact", href: "/contact" },
 ];
@@ -27,37 +25,47 @@ const accountLinks = [
 
 export function Footer() {
   const currentYear = new Date().getFullYear();
+  const { phoneNumber, email, address } = Constant.contact_details;
 
   return (
-    <footer className="relative bg-linear-to-br from-primary/8 via-primary/4 to-background text-foreground">
-      <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-12 md:py-16 lg:px-8">
-        {/* ── Top: Logo + tagline ───────────────────────────────────── */}
-        <div className="mb-2 flex flex-col items-center sm:items-start">
-          <Link href="/" className="block w-fit">
-            <Image
-              src="/logos/primary.svg"
-              alt="Gravis"
-              height={100}
-              width={250}
-              className="h-auto max-w-[250px]"
-            />
-          </Link>
-          <span className="mt-4 hidden text-xs font-medium text-muted-foreground sm:inline">
-            &quot;Powering Your World, Reliably&quot;
-          </span>
-        </div>
-
-        {/* Divider */}
-        <div className="my-6 border-t border-primary/15 sm:my-4" />
-
-        {/* ── Main grid: social | quick links | account ─── */}
-        <div className="grid grid-cols-2 gap-8 gap-y-10 sm:gap-10 md:grid-cols-3 md:gap-y-0 lg:gap-12">
-          {/* Follow us */}
-          <div className="min-w-0 col-span-2 md:col-span-1">
-            <h3 className="font-michroma text-xs font-semibold uppercase tracking-wider text-foreground sm:text-sm">
-              Follow us
-            </h3>
-            <div className="mt-4 flex flex-wrap gap-2 sm:mt-5 sm:gap-3">
+    <footer className="border-t border-slate-200 bg-slate-50 text-foreground">
+      <div className="mx-auto w-full px-4 py-12 sm:px-6 md:py-16 lg:px-8">
+        <div className="grid gap-10 md:grid-cols-[1.4fr_1fr_1fr] lg:gap-16">
+          <div>
+            <Link href="/" className="inline-block">
+              <Image
+                src="/logos/primary.svg"
+                alt="Gravis India"
+                height={41}
+                width={171}
+                className="h-9 w-auto"
+              />
+            </Link>
+            <p className="mt-4 max-w-sm text-sm leading-relaxed text-slate-500">
+              Powering your world, reliably. Generators and power solutions for
+              homes, businesses, and industry.
+            </p>
+            <div className="mt-6 space-y-3 text-sm text-slate-600">
+              <a
+                href={`tel:${phoneNumber}`}
+                className="flex items-center gap-2.5 transition-colors hover:text-primary"
+              >
+                <Phone className="h-4 w-4 shrink-0 text-primary" />
+                {phoneNumber}
+              </a>
+              <a
+                href={`mailto:${email}`}
+                className="flex items-center gap-2.5 transition-colors hover:text-primary"
+              >
+                <Mail className="h-4 w-4 shrink-0 text-primary" />
+                {email}
+              </a>
+              <p className="flex items-start gap-2.5">
+                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
+                <span>{address}</span>
+              </p>
+            </div>
+            <div className="mt-6 flex gap-2">
               {socialLinks.map(({ icon: Icon, href, label }) => (
                 <Link
                   key={label}
@@ -65,7 +73,7 @@ export function Footer() {
                   aria-label={label}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-primary/25 bg-background/60 text-muted-foreground transition-colors hover:border-primary/50 hover:bg-primary/10 hover:text-primary sm:h-9 sm:w-9"
+                  className="flex h-9 w-9 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-500 transition-colors hover:border-primary/30 hover:text-primary"
                 >
                   <Icon className="h-4 w-4" />
                 </Link>
@@ -73,17 +81,16 @@ export function Footer() {
             </div>
           </div>
 
-          {/* Quick Links */}
-          <div className="min-w-0">
-            <h3 className="font-michroma text-xs font-semibold uppercase tracking-wider text-foreground sm:text-sm">
+          <div>
+            <h3 className="text-xs font-semibold uppercase tracking-wider text-slate-900">
               Quick Links
             </h3>
-            <ul className="mt-4 space-y-2 sm:mt-5 sm:space-y-3">
+            <ul className="mt-4 space-y-2.5">
               {quickLinks.map(({ label, href }) => (
                 <li key={href}>
                   <Link
                     href={href}
-                    className="block py-1 text-sm text-muted-foreground transition-colors hover:text-primary sm:text-base"
+                    className="text-sm text-slate-500 transition-colors hover:text-primary"
                   >
                     {label}
                   </Link>
@@ -92,17 +99,16 @@ export function Footer() {
             </ul>
           </div>
 
-          {/* Account */}
-          <div className="min-w-0">
-            <h3 className="font-michroma text-xs font-semibold uppercase tracking-wider text-foreground sm:text-sm">
+          <div>
+            <h3 className="text-xs font-semibold uppercase tracking-wider text-slate-900">
               Account
             </h3>
-            <ul className="mt-4 space-y-2 sm:mt-5 sm:space-y-3">
+            <ul className="mt-4 space-y-2.5">
               {accountLinks.map(({ label, href }) => (
                 <li key={href}>
                   <Link
                     href={href}
-                    className="block py-1 text-sm text-muted-foreground transition-colors hover:text-primary sm:text-base"
+                    className="text-sm text-slate-500 transition-colors hover:text-primary"
                   >
                     {label}
                   </Link>
@@ -112,10 +118,9 @@ export function Footer() {
           </div>
         </div>
 
-        {/* ── Bottom bar ────────────────────────────────────────────── */}
-        <div className="mt-10 border-t border-primary/15 pt-6 sm:mt-12 sm:pt-8 md:pt-10">
-          <p className="text-center text-xs text-muted-foreground sm:text-sm">
-            © Copyright {currentYear}, All rights Reserved by Gravis India
+        <div className="mt-12 border-t border-slate-200 pt-6">
+          <p className="text-center text-xs text-slate-500 sm:text-sm">
+            © {currentYear} Gravis India. All rights reserved.
           </p>
         </div>
       </div>

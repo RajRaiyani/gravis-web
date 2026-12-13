@@ -58,7 +58,7 @@
   --card-foreground: oklch(0.141 0.005 285.823);
   --popover: oklch(1 0 0);
   --popover-foreground: oklch(0.141 0.005 285.823);
-  --primary: #0137ac;
+  --primary: #0046B7;
   --primary-foreground: oklch(0.97 0.014 254.604);
   --secondary: oklch(0.967 0.001 286.375);
   --secondary-foreground: oklch(0.21 0.006 285.885);
@@ -92,7 +92,7 @@
   --card-foreground: oklch(0.985 0 0);
   --popover: oklch(0.21 0.006 285.885);
   --popover-foreground: oklch(0.985 0 0);
-  --primary: #0137ac;
+  --primary: #0046B7;
   --primary-foreground: oklch(0.97 0.014 254.604);
   --secondary: oklch(0.274 0.006 286.033);
   --secondary-foreground: oklch(0.985 0 0);
@@ -124,9 +124,13 @@
     @apply border-border outline-ring/50;
   }
 
+  html {
+    overflow-x: clip;
+  }
+
   body {
-    @apply bg-background font-gothic-a1;
-    color: #3D3D3C;
+    @apply bg-background font-gothic-a1 text-foreground;
+    overflow-x: clip;
   }
 }
 
@@ -141,12 +145,11 @@
   display: inline-flex;
   align-items: center;
   padding: 0.25rem 0.9rem 0.25rem 1.6rem;
-  background-color: #0137ac;
-  /* matches --primary */
+  background-color: var(--primary);
   color: #ffffff;
   font-size: 0.75rem;
-  /* text-xs */
   font-weight: 700;
   text-transform: uppercase;
+  letter-spacing: 0.02em;
   clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 12px 50%);
 }
