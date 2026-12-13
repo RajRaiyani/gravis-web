@@ -28,7 +28,7 @@ export default function HeroCarouselClient({
 
   if (!banners || banners.length === 0) {
     return (
-      <div className="relative aspect-[5/2] overflow-hidden rounded-none border border-slate-200 bg-slate-100 md:rounded-2xl">
+      <div className="relative aspect-[5/2] overflow-hidden bg-slate-100 sm:aspect-[21/8]">
         <Image
           src="/images/pages/home/hero-banner-1.png"
           alt="Gravis India power solutions"
@@ -50,7 +50,7 @@ export default function HeroCarouselClient({
   };
 
   return (
-    <div className="overflow-hidden rounded-none border border-slate-200 md:rounded-2xl">
+    <div className="overflow-hidden">
       <Carousel
         className="w-full"
         opts={{
@@ -70,7 +70,7 @@ export default function HeroCarouselClient({
               <button
                 type="button"
                 onClick={() => handleBannerClick(banner)}
-                className="relative aspect-[5/2] w-full cursor-pointer"
+                className="relative aspect-[5/2] w-full cursor-pointer sm:aspect-[21/8]"
               >
                 <Image
                   src={banner.url}

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Categories } from "@/components/pages/home/categories";
 import Hero from "@/components/pages/home/hero";
+import { BannerSpotlight } from "@/components/pages/home/banner-spotlight";
 import { PopularProducts } from "@/components/pages/home/populer-products";
 import { CommunitySection } from "@/components/pages/home/community-section";
 import { AboutSection } from "@/components/pages/home/about-section";
@@ -57,6 +58,7 @@ export default function Home() {
     <div className="min-h-screen bg-background">
       <Hero />
       <Categories />
+      <BannerSpotlight />
       <PopularProducts />
       <CommunitySection />
       <AboutSection />
