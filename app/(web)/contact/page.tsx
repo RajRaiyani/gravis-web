@@ -29,12 +29,21 @@ export const metadata: Metadata = {
     type: "website",
     siteName: "Gravis India",
     locale: "en_IN",
+    images: [
+      {
+        url: "/og-image.jpg",
+        width: 1200,
+        height: 630,
+        alt: "Contact Gravis India",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title: "Contact Us | Gravis India",
     description:
       "Get in touch with Gravis India. Contact sales, support, or visit our office in Rajkot, Gujarat.",
+    images: ["/og-image.jpg"],
   },
   alternates: {
     canonical: contactUrl,

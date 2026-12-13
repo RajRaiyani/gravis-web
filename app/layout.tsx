@@ -85,10 +85,11 @@ export const metadata: Metadata = {
     description: defaultDescription,
     images: [
       {
-        url: "/logos/primary.svg",
-        width: 250,
-        height: 100,
+        url: "/og-image.jpg",
+        width: 1200,
+        height: 630,
         alt: "Gravis India – Powering Your World, Reliably",
+        type: "image/jpeg",
       },
     ],
     countryName: "India",
@@ -97,7 +98,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: defaultTitle,
     description: defaultDescription,
-    images: ["/logos/primary.svg"],
+    images: ["/og-image.jpg"],
   },
   alternates: {
     canonical: siteUrl,

@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import {
@@ -12,6 +13,49 @@ import {
   Star,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
+
+const siteUrl = "https://gravisindia.com";
+const aboutUrl = `${siteUrl}/about`;
+
+export const metadata: Metadata = {
+  title: "About Us",
+  description:
+    "Learn about Gravis India — decades of engineering expertise in reliable generators and power solutions, with service support from Rajkot, Gujarat.",
+  alternates: {
+    canonical: aboutUrl,
+  },
+  openGraph: {
+    title: "About Us | Gravis India",
+    description:
+      "Learn about Gravis India — decades of engineering expertise in reliable generators and power solutions.",
+    url: aboutUrl,
+    type: "website",
+    siteName: "Gravis India",
+    locale: "en_IN",
+    images: [
+      {
+        url: "/og-image.jpg",
+        width: 1200,
+        height: 630,
+        alt: "About Gravis India",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "About Us | Gravis India",
+    description:
+      "Learn about Gravis India — decades of engineering expertise in reliable generators and power solutions.",
+    images: ["/og-image.jpg"],
+  },
+  keywords: [
+    "About Gravis India",
+    "Gravis generators",
+    "power solutions company",
+    "generator manufacturer India",
+    "Gravis Rajkot",
+  ],
+};
 
 // ─── Data ────────────────────────────────────────────────────────────────────
 

@@ -43,7 +43,7 @@ export async function generateMetadata({
 
   const canonicalUrl = `${siteUrl}/products/${id}`;
   const primaryImage =
-    product.primary_image?.url ?? `${siteUrl}/logos/primary.svg`;
+    product.primary_image?.url ?? `${siteUrl}/og-image.jpg`;
 
   const keywords = [
     product.name,
