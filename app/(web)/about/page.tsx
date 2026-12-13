@@ -17,8 +17,8 @@ import { Button } from "@/components/ui/button";
 
 const stats = [
   { label: "Years of Excellence", value: "20+" },
-  { label: "Happy Customers", value: "5M+" },
-  { label: "Service Centers", value: "500+" },
+  { label: "Happy Customers", value: "5K+" },
+  { label: "Service Centers", value: "10+" },
 ];
 
 const coreValues = [
@@ -368,7 +368,7 @@ export default function AboutPage() {
       ══════════════════════════════════════════════════════════ */}
       <section className="border-t border-slate-100 py-20">
         <div className="container mx-auto px-6 lg:px-8">
-          <SectionLabel title="Why Choose Gravis" subtitle="Lorem Ipsum Is Simply Dummy Text Of The Printing And Typesetting Industry." />
+          <SectionLabel title="Why Choose Gravis" subtitle="Decades of engineering expertise, nationwide service, and generators built for lasting reliability." />
 
           <div className="grid gap-12 lg:grid-cols-2 lg:gap-16">
             {/* Asymmetric image mosaic */}
@@ -435,7 +435,7 @@ export default function AboutPage() {
       ══════════════════════════════════════════════════════════ */}
       <section className="border-t border-slate-100 py-20">
         <div className="container mx-auto px-6 lg:px-8">
-          <SectionLabel title="Testimonials" subtitle="Lorem Ipsum Is Simply Dummy Text Of The Printing And Typesetting Industry." />
+          <SectionLabel title="Testimonials" subtitle="Hear from customers who trust Gravis to keep their homes and businesses powered." />
 
           <div className="grid gap-5 md:grid-cols-3">
             {/* Col 1 */}

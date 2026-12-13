@@ -47,7 +47,7 @@ export function AboutSection() {
               </div>
               <div className="border-b border-slate-200 pb-3 sm:border-b-0 sm:border-r sm:pb-0 sm:pr-4">
                 <div className="text-xl font-extrabold text-slate-900 md:text-2xl">
-                  5M+
+                  5K+
                 </div>
                 <div className="mt-1 text-xs font-medium uppercase tracking-wide text-slate-500">
                   Happy Customers
@@ -55,7 +55,7 @@ export function AboutSection() {
               </div>
               <div className="pb-1 sm:pl-4">
                 <div className="text-xl font-extrabold text-slate-900 md:text-2xl">
-                  500+
+                  10+
                 </div>
                 <div className="mt-1 text-xs font-medium uppercase tracking-wide text-slate-500">
                   Service Centers

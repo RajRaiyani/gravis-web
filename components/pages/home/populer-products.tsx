@@ -30,8 +30,8 @@ export const PopularProducts = async () => {
               Special deals on best sellers
             </h2>
             <p className="mt-2 max-w-2xl text-sm leading-relaxed text-slate-500">
-              Lorem Ipsum Is Simply Dummy Text Of The Printing And Typesetting
-              Industry.
+              Our most trusted generators — reliable power solutions customers
+              choose again and again for homes, businesses, and industry.
             </p>
           </div>
           <Link

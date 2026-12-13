@@ -33,8 +33,8 @@ export const Categories = async () => {
               Shop by usage
             </h2>
             <p className="mt-2 max-w-2xl text-sm leading-relaxed text-slate-500">
-              Lorem Ipsum Is Simply Dummy Text Of The Printing And Typesetting
-              Industry.
+              Find the right generator for home backup, commercial sites, or
+              industrial power — browse by how you plan to use it.
             </p>
           </div>
         </div>

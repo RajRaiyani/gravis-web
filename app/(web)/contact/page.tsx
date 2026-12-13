@@ -20,11 +20,11 @@ const contactUrl = `${siteUrl}/contact`;
 export const metadata: Metadata = {
   title: "Contact Us",
   description:
-    "Get in touch with Gravis India. Contact our sales, support, or head office in Gurugram and Mumbai. We're here for your power solution needs.",
+    "Get in touch with Gravis India. Contact our sales, support, or head office in Rajkot, Gujarat. We're here for your power solution needs.",
   openGraph: {
     title: "Contact Us",
     description:
-      "Get in touch with Gravis India. Contact our sales, support, or head office in Gurugram and Mumbai.",
+      "Get in touch with Gravis India. Contact our sales, support, or head office in Rajkot, Gujarat.",
     url: contactUrl,
     type: "website",
     siteName: "Gravis India",
@@ -34,7 +34,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Contact Us | Gravis India",
     description:
-      "Get in touch with Gravis India. Contact sales, support, or visit our offices in Gurugram and Mumbai.",
+      "Get in touch with Gravis India. Contact sales, support, or visit our office in Rajkot, Gujarat.",
   },
   alternates: {
     canonical: contactUrl,
@@ -46,8 +46,8 @@ export const metadata: Metadata = {
     "generator enquiry",
     "Gravis support",
     "Gravis sales",
-    "Gravis office Gurugram",
-    "Gravis Mumbai",
+    "Gravis office Rajkot",
+    "Gravis Gujarat",
   ],
   robots: {
     index: true,

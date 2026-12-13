@@ -14,30 +14,15 @@ const socialLinks = [
 const quickLinks = [
   { label: "Home", href: "/" },
   { label: "About Us", href: "/about" },
-  { label: "Product", href: "/products" },
-  { label: "Career", href: "/career" },
-  { label: "Dealer", href: "/dealer" },
+  { label: "Products", href: "/products" },
+  { label: "Contact", href: "/contact" },
 ];
 
-const resourceLinks = [
-  { label: "Download App", href: "/download" },
-  { label: "Email Login", href: "/login" },
-  { label: "Download Brochure", href: "/brochure" },
-];
-
-const featureLinks = [
-  { label: "New Arrivals", href: "/new-arrivals" },
-  { label: "FAQs", href: "/faqs" },
-  { label: "News", href: "/news" },
-  { label: "What's New", href: "/whats-new" },
-];
-
-const legalLinks = [
-  { label: "Privacy Policy", href: "/privacy" },
-  { label: "Terms of Use", href: "/terms" },
-  { label: "Sales and Refunds", href: "/refunds" },
-  { label: "Legal", href: "/legal" },
-  { label: "Site Map", href: "/sitemap" },
+const accountLinks = [
+  { label: "Login", href: "/login" },
+  { label: "My Account", href: "/account" },
+  { label: "Cart", href: "/cart" },
+  { label: "Orders", href: "/orders" },
 ];
 
 export function Footer() {
@@ -65,10 +50,10 @@ export function Footer() {
         {/* Divider */}
         <div className="my-6 border-t border-primary/15 sm:my-4" />
 
-        {/* ── Main grid: social | quick links | resources | feature ─── */}
-        <div className="grid grid-cols-2 gap-8 gap-y-10 sm:gap-10 md:grid-cols-4 md:gap-y-0 lg:gap-12">
+        {/* ── Main grid: social | quick links | account ─── */}
+        <div className="grid grid-cols-2 gap-8 gap-y-10 sm:gap-10 md:grid-cols-3 md:gap-y-0 lg:gap-12">
           {/* Follow us */}
-          <div className="min-w-0">
+          <div className="min-w-0 col-span-2 md:col-span-1">
             <h3 className="font-michroma text-xs font-semibold uppercase tracking-wider text-foreground sm:text-sm">
               Follow us
             </h3>
@@ -107,32 +92,13 @@ export function Footer() {
             </ul>
           </div>
 
-          {/* Resources */}
+          {/* Account */}
           <div className="min-w-0">
             <h3 className="font-michroma text-xs font-semibold uppercase tracking-wider text-foreground sm:text-sm">
-              Resources
+              Account
             </h3>
             <ul className="mt-4 space-y-2 sm:mt-5 sm:space-y-3">
-              {resourceLinks.map(({ label, href }) => (
-                <li key={href}>
-                  <Link
-                    href={href}
-                    className="block py-1 text-sm text-muted-foreground transition-colors hover:text-primary sm:text-base"
-                  >
-                    {label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* Feature */}
-          <div className="min-w-0">
-            <h3 className="font-michroma text-xs font-semibold uppercase tracking-wider text-foreground sm:text-sm">
-              Feature
-            </h3>
-            <ul className="mt-4 space-y-2 sm:mt-5 sm:space-y-3">
-              {featureLinks.map(({ label, href }) => (
+              {accountLinks.map(({ label, href }) => (
                 <li key={href}>
                   <Link
                     href={href}
@@ -147,22 +113,10 @@ export function Footer() {
         </div>
 
         {/* ── Bottom bar ────────────────────────────────────────────── */}
-        <div className="mt-10 flex flex-col items-center gap-4 border-t border-primary/15 pt-6 sm:mt-12 sm:pt-8 md:flex-row md:items-center md:justify-between md:pt-10">
-          <p className="text-center text-xs text-muted-foreground sm:text-sm md:text-left">
-            © Copyright {currentYear}, All rights Reserved by Ullas India
+        <div className="mt-10 border-t border-primary/15 pt-6 sm:mt-12 sm:pt-8 md:pt-10">
+          <p className="text-center text-xs text-muted-foreground sm:text-sm">
+            © Copyright {currentYear}, All rights Reserved by Gravis India
           </p>
-
-          <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 sm:gap-x-6 md:justify-end">
-            {legalLinks.map(({ label, href }) => (
-              <Link
-                key={href}
-                href={href}
-                className="block py-1 text-xs text-muted-foreground transition-colors hover:text-primary sm:text-sm"
-              >
-                {label}
-              </Link>
-            ))}
-          </div>
         </div>
       </div>
     </footer>
